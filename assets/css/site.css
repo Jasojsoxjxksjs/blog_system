@@ -1,0 +1,181 @@
+/* Modernized global stylesheet for the site */
+:root {
+  /* Palette & semantic variables (modern blue) */
+  --bs-primary: #2563eb; /* blue-600 */
+  --site-bg: #f8fafc; /* slate-50 */
+  --nav-bg: #0f172a; /* slate-900 */
+  --footer-bg: #0b1220; /* slightly lighter than nav */
+  --card-bg: #ffffff;
+  --bs-body-color: #0f172a; /* slate-900 */
+  --muted: #64748b; /* slate-500 */
+  --focus-rgba: 37,99,235; /* blue-600 */
+
+  /* spacing & radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(2,6,23,0.06);
+  --shadow-md: 0 6px 18px rgba(2,6,23,0.08);
+  --transition-fast: 120ms ease;
+  --transition-med: 180ms ease;
+}
+
+/* Reset and base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+img { max-width: 100%; height: auto; display: block; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--bs-body-color);
+  background-color: var(--site-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Navbar tweaks */
+.navbar {
+  background-color: var(--nav-bg) !important;
+  background-image: linear-gradient(180deg, rgba(37,99,235,0.12), rgba(37,99,235,0));
+  box-shadow: var(--shadow-sm);
+}
+.navbar .navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #e5edff !important;
+}
+
+/* Cards */
+.card {
+  background-color: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.card .card-header {
+  background-color: var(--nav-bg);
+  color: #fff;
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+/* Links, buttons use brand color */
+a, a:hover, a:focus { color: var(--bs-primary); }
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  padding: calc(var(--space-2) + 2px) var(--space-4);
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+.btn-primary:hover, .btn-primary:focus { transform: translateY(-1px); filter: brightness(1.02); }
+
+/* Additional modern buttons */
+.btn-secondary {
+  background-color: #1e293b; /* slate-800 */
+  border-color: #1e293b;
+  color: #e2e8f0;
+  padding: calc(var(--space-2) + 2px) var(--space-4);
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+.btn-secondary:hover, .btn-secondary:focus { transform: translateY(-1px); filter: brightness(1.02); }
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--bs-primary);
+  border: 1px solid rgba(var(--focus-rgba), 0.5);
+  padding: calc(var(--space-2) + 2px) var(--space-4);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-med), color var(--transition-med), border-color var(--transition-med);
+}
+.btn-outline:hover { background-color: rgba(var(--focus-rgba),0.08); border-color: rgba(var(--focus-rgba), 0.6); }
+
+/* Form controls modern look */
+input[type="text"], input[type="email"], textarea, select {
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(2,6,23,0.12);
+  padding: 0.6rem 0.75rem;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+input:focus, textarea:focus, select:focus { box-shadow: 0 4px 12px rgba(var(--focus-rgba), 0.08); border-color: rgba(var(--focus-rgba), 0.2); }
+
+/* Footer */
+footer { background-color: var(--footer-bg); color: #e6f7f5; opacity: 0.98; }
+
+/* Make images fit nicely in cards */
+.card-img-top { object-fit: cover; height: 220px; border-top-left-radius: var(--radius-md); border-top-right-radius: var(--radius-md); }
+
+/* Responsive container tweak (slightly wider on large screens) */
+.container { max-width: 1140px; }
+
+/* Spacing utilities */
+.mt-1 { margin-top: var(--space-1) !important; }
+.mt-2 { margin-top: var(--space-2) !important; }
+.mt-3 { margin-top: var(--space-3) !important; }
+.mt-4 { margin-top: var(--space-4) !important; }
+.mt-5 { margin-top: var(--space-5) !important; }
+.mb-1 { margin-bottom: var(--space-1) !important; }
+.mb-2 { margin-bottom: var(--space-2) !important; }
+.mb-3 { margin-bottom: var(--space-3) !important; }
+.mb-4 { margin-bottom: var(--space-4) !important; }
+.mb-5 { margin-bottom: var(--space-5) !important; }
+.p-1 { padding: var(--space-1) !important; }
+.p-2 { padding: var(--space-2) !important; }
+.p-3 { padding: var(--space-3) !important; }
+.p-4 { padding: var(--space-4) !important; }
+.p-5 { padding: var(--space-5) !important; }
+
+/* Utilities */
+.text-muted { color: var(--muted) !important; }
+.rounded-lg { border-radius: var(--radius-lg) !important; }
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-md { box-shadow: var(--shadow-md) !important; }
+.center { display:flex; align-items:center; justify-content:center; }
+
+/* Subtle link underline on hover for modern feel */
+a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) { body { font-size: 15px; } }
+
+/* Focus outlines */
+a:focus, button:focus, input:focus, textarea:focus { outline: 3px solid rgba(var(--focus-rgba), 0.12); outline-offset: 2px; }
+
+/* Simple badge & chip components */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(var(--focus-rgba), 0.1);
+  color: var(--bs-primary);
+  border: 1px solid rgba(var(--focus-rgba), 0.2);
+  font-size: 0.75rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background-color: #f1f5f9; /* slate-100 */
+  color: #0f172a;
+  border: 1px solid rgba(2,6,23,0.08);
+}
+
+/* End of stylesheet */
+
+
+
